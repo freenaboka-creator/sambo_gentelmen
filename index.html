@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>СШ «ДЖЕНТЛЬМЕН» | ТУРНИР ПО САМБО</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            background: #000080;
+            font-family: Arial, Verdana, sans-serif;
+            margin: 0;
+            padding: 15px;
+            color: #000;
+            font-size: 12px;
+        }
+        
+        .container {
+            width: 960px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border: 3px solid #CC0000;
+            box-shadow: 6px 6px 0px #000;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(to bottom, #CC0000 0%, #800000 100%);
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+            border-bottom: 4px solid #FFD700;
+        }
+
+        .site-logo {
+            background-color: #FFFFFF;
+            padding: 10px;
+            border: 2px solid #FFD700;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.5);
+            margin-bottom: 15px;
+            max-width: 500px;
+            width: auto;
+            height: auto;
+            max-height: 150px;
+        }
+        
+        .header h1 {
+            font-family: Impact, Arial Black, sans-serif;
+            font-size: 44px;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0px #000;
+        }
+        
+        .header .subtitle {
+            font-size: 13px;
+            margin-top: 6px;
+            color: #FFD700;
+            font-weight: bold;
+        }
+        
+        .marquee-container {
+            background: #FFD700;
+            border-bottom: 2px solid #000;
+            padding: 6px 0;
+            font-weight: bold;
+            color: #CC0000;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        
+        .nav-bar {
+            background: #E8E8E8;
+            padding: 10px;
+            text-align: center;
+            border-bottom: 2px solid #000;
+        }
+        
+        .nav-item {
+            display: inline-block;
+            background: #000080;
+            color: white;
+            padding: 6px 14px;
+            margin: 3px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px outset #AAA;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+        
+        .nav-item:hover { background: #CC0000; border-style: inset; }
+        
+        .content { padding: 20px 25px; width: 100%; }
+        
+        .article { margin-bottom: 30px; border-bottom: 2px dotted #CC0000; padding-bottom: 20px; }
+        
+        .article-title {
+            font-family: Impact, Arial Black, sans-serif;
+            font-size: 28px;
+            color: #CC0000;
+            margin: 0 0 8px 0;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+        
+        .article-meta {
+            font-size: 10px; color: #555; margin-bottom: 12px; font-style: italic;
+            border-bottom: 1px solid #CCC; padding-bottom: 5px;
+        }
+        
+        .photo-container { 
+            float: left; 
+            margin: 0 25px 15px 0; 
+            border: 3px solid #000; 
+            background: #FFF; 
+            padding: 4px; 
+        }
+        .photo-container img { 
+            display: block; 
+            width: 260px; 
+            height: 180px; 
+            object-fit: cover; 
+            background: #DDD;
+        }
+        .photo-caption { 
+            font-size: 9px; 
+            text-align: center; 
+            color: #444; 
+            padding: 4px 2px; 
+            background: #EEE; 
+            font-weight: bold; 
+            border-top: 1px solid #AAA; 
+        }
+        
+        .article-text { 
+            column-count: 2; 
+            column-gap: 25px; 
+            column-rule: 1px dashed #CCC; 
+            text-align: justify; 
+            font-size: 12px; 
+            line-height: 1.55; 
+        }
+        .article-text p { margin: 8px 0; }
+        
+        .drop-cap { 
+            float: left; 
+            font-size: 46px; 
+            font-weight: bold; 
+            color: #CC0000; 
+            line-height: 0.8; 
+            margin-right: 7px; 
+            margin-top: 4px; 
+            font-family: Georgia, serif; 
+        }
+        
+        .quote { background: #FFFFCC; border-left: 4px solid #CC0000; padding: 10px 12px; margin: 14px 0; font-style: italic; font-weight: bold; font-size: 12px; box-shadow: 2px 2px 0px rgba(0,0,0,0.1); }
+        
+        /* === ГАЛЕРЕЯ С ПАГИНАЦИЕЙ (JS) === */
+        .gallery-section {
+            margin: 30px 0;
+            background: #f9f9f9;
+            padding: 15px;
+            border: 1px solid #ccc;
+        }
+        
+        .gallery-title {
+            color: #000080;
+            text-align: center;
+            font-family: Impact;
+            font-size: 28px;
+            margin: 0 0 15px 0;
+            text-transform: uppercase;
+        }
+        
+        /* Сетка для фото */
+        .photo-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .grid-item {
+            width: 23%; /* 4 фото в ряд, но лучше 3 в ряд для 960px */
+            /* Переопределяем для 3 в ряд: */
+            width: 32%; 
+            margin-bottom: 20px;
+            background: #fff;
+            border: 2px solid #888;
+            padding: 5px;
+            text-align: center;
+        }
+        
+        .grid-item img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border: 1px solid #000;
+        }
+        
+        .grid-item .caption {
+            font-size: 10px;
+            font-weight: bold;
+            margin-top: 5px;
+            color: #333;
+        }
+        
+        /* Кнопки пагинации */
+        .pagination-controls {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background: #ddd;
+            border-top: 2px solid #999;
+        }
+        
+        .page-btn {
+            background: #000080;
+            color: #fff;
+            border: 2px outset #fff;
+            padding: 5px 15px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 0 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .page-btn:hover { background: #CC0000; }
+        .page-btn.active { background: #FFD700; color: #000; border-style: inset; cursor: default; }
+        .page-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        /* ============================ */
+        
+        .download-box {
+            background: #FFFFCC;
+            border: 3px dashed #CC0000;
+            padding: 15px;
+            text-align: center;
+            margin: 25px 0;
+        }
+        
+        .download-title {
+            font-family: Impact, sans-serif;
+            font-size: 22px;
+            color: #CC0000;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+        }
+        
+        .download-desc { font-size: 11px; color: #333; margin-bottom: 12px; }
+        
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(to bottom, #00CC00, #009900);
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 12px 25px;
+            border: 3px outset #00FF00;
+            text-decoration: none;
+            margin: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        
+        .download-btn:hover { background: linear-gradient(to bottom, #009900, #006600); border-style: inset; }
+        
+        .file-details {
+            background: #FFF;
+            border: 1px solid #999;
+            padding: 8px;
+            margin-top: 12px;
+            font-size: 10px;
+            display: inline-block;
+            text-align: left;
+        }
+        .file-details b { color: #CC0000; }
+        
+        /* === ПЛЕЕР === */
+        .sambo-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 280px;
+            background: #000;
+            border: 4px solid #CC0000;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.8);
+            z-index: 1000;
+            font-family: Arial, sans-serif;
+        }
+        
+        .player-cover {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .player-cover img { width: 100%; height: 100%; object-fit: cover; filter: contrast(110%); }
+        
+        .player-overlay {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+            display: flex; align-items: flex-end; justify-content: center; padding-bottom: 30px;
+        }
+        
+        .sambo-star-btn {
+            width: 80px; height: 80px; position: relative; cursor: pointer;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6)); transition: transform 0.3s;
+        }
+        .sambo-star-btn:hover { transform: scale(1.15); }
+        .sambo-star-btn svg { width: 100%; height: 100%; }
+        
+        .play-icon {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            color: white; font-size: 32px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); z-index: 10;
+        }
+        
+        .player-info {
+            background: #1a1a1a; color: #0F0; padding: 10px; font-family: 'Courier New', monospace;
+            font-size: 11px; border-top: 2px solid #CC0000;
+        }
+        .player-title { font-weight: bold; color: #FFD700; margin-bottom: 5px; text-transform: uppercase; }
+        .player-time { display: flex; justify-content: space-between; color: #0F0; }
+        .player-marquee { overflow: hidden; white-space: nowrap; }
+        .player-marquee span { display: inline-block; animation: marquee 10s linear infinite; }
+        
+        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        
+        .player-volume { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #2a2a2a; border-top: 1px solid #444; }
+        .volume-slider { flex: 1; height: 6px; -webkit-appearance: none; background: #444; border-radius: 3px; outline: none; }
+        .volume-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; background: #CC0000; border-radius: 50%; cursor: pointer; border: 2px solid #FFF; }
+        
+        /* ============================ */
+        
+        .footer { background: #000080; color: white; text-align: center; padding: 15px 10px; font-size: 10px; border-top: 3px solid #FFD700; }
+        .ie-badge { background: #222; color: #0F0; display: inline-block; padding: 3px 8px; border: 1px dashed #666; margin-top: 8px; font-family: monospace; font-size: 9px; }
+        .counter-inline { display: inline-block; background: #000; color: #0F0; font-family: 'Courier New', monospace; padding: 4px 8px; border: 2px inset #555; margin: 8px 0 0 0; font-size: 11px; }
+        
+        .blink { animation: blink 1s infinite; }
+        @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+        .clearfix::after { content: ""; display: table; clear: both; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="logo.png" class="site-logo" alt="Логотип Самбо Лиги">
+            <h1>СТЕНГАЗЕТА СШ «ДЖЕНТЛЬМЕН»</h1>
+            <div class="subtitle">Официальный вестник открытого турнира по самбо | Выпуск №1</div>
+        </div>
+        
+        <div class="marquee-container">
+            <marquee scrollamount="4" behavior="scroll">
+              тренер Максим Иванов: «Наши борцы показали характер!» 🔥 СКАЧИВАЙТЕ ФОТО ТУРНИРА В РАЗДЕЛЕ НИЖЕ 🔥
+            </marquee>
+        </div>
+        
+        <div class="nav-bar">
+            <span class="nav-item">📋 ПРОТОКОЛЫ</span>
+            <span class="nav-item">👥 УЧАСТНИКИ</span>
+            <span class="nav-item">🏆 ПОДИУМ</span>
+            <span class="nav-item">📸 ФОТОСЁТКА</span>
+            <span class="nav-item">👨‍ ТРЕНЕРЫ</span>
+            <span class="nav-item">💾 СКАЧАТЬ</span>
+        </div>
+        
+        <div class="content">
+            
+            <div class="download-box">
+                <div class="download-title">💾 СКАЧАТЬ ФОТО ТУРНИРА</div>
+                <div class="download-desc">
+                    Все фотографии с турнира в одном архиве.<br>
+                    Протоколы, результаты, лучшие кадры — бесплатно!
+                </div>
+                
+                <a href="tournament-photos.zip" class="download-btn" download>
+                    📥 СКАЧАТЬ АРХИВ (ZIP)
+                </a>
+                
+                <div class="file-details">
+                    📁 <b>tournament-photos.zip</b><br>
+                    📊 Размер: ~45 MB | 📸 Фото: 127 шт.<br>
+                    📅 Обновлено: 27.04.2006
+                </div>
+            </div>
+            
+            <!-- Статья 1 -->
+            <div class="article clearfix">
+                <h2 class="article-title">ГРОМКИЕ БРОСКИ НА КОВРЕ «ДЖЕНТЛЬМЕНА»!</h2>
+                <div class="article-meta">
+                    Опубликовано: 27 апреля 2006 | Автор: М.Набока | Спортзал СШ «Джентльмен»
+                </div>
+                
+                <div class="photo-container">
+                    <img src="sambo-1.jpg" alt="Бросок через бедро">
+                    <div class="photo-caption">Фото: М.Набока. Групповой финал</div>
+                </div>
+                
+                <div class="article-text">
+                    <p>
+                        <span class="drop-cap">Э</span>тот турнир войдёт в историю школы! В воскресенье ковёр спорткомплекса «Джентльмен» превратился в настоящую арену силы и техники. Более 100 спортсменов боролись за медали.
+                    </p>
+                    
+                    <p>
+                        Уже в первых схватках зрители увидели чистые броски на оценку и захватывающие игры.
+                    </p>
+                    
+                    <div class="quote">
+                        «Самбо – это не просто борьба. Это школа жизни. Главное не упасть духом, даже когда проигрываешь по очкам» — О.Н Иванов, старший тренер СШ «ВОЛГА»
+                    </div>
+                    
+                    <p>
+                        Судейская бригада во главе с мастером спорта О.Н Иванов отработала на высшем уровне. Все спорные моменты разбирались мгновенно. Болельщики кричали до хрипоты! Впереди ещё два дня соревнований.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- === ДИНАМИЧЕСКАЯ ГАЛЕРЕЯ (ПО 12 ФОТО) === -->
+            <div class="gallery-section">
+                <h2 class="gallery-title">📸 КАДРЫ С КОВРА</h2>
+                
+                <!-- Сюда JS будет вставлять фото -->
+                <div id="gallery-grid" class="photo-grid"></div>
+                
+                <!-- Сюда JS будет вставлять кнопки -->
+                <div id="pagination-buttons" class="pagination-controls"></div>
+            </div>
+            <!-- === КОНЕЦ ГАЛЕРЕИ === -->
+            
+            <!-- Статья 2 -->
+            <div class="article">
+                <h2 class="article-title">ИТОГИ ДНЯ: МЕДАЛИ РАЗЫГРАНЫ В 2 ДИСЦИПЛИНАХ</h2>
+                <div class="article-meta">
+                    Опубликовано: 26 апреля 2006 | Протоколы утверждены
+                </div>
+                
+                <div class="article-text" style="column-count: 1;">
+                    <p style="font-size: 13px;">
+                        <b>Золото в командном турнире забрала команда Волга 2</b>. 
+                        Ребята показали отличную технику и волю к победе.
+                    </p>          
+                    <div style="background:#FFFFCC; border:2px solid #000; padding:8px; text-align:center; font-weight:bold; margin-top:10px;">
+                         Справки по турниру: +7 (495) XXX-XX-XX | Тренерский штаб: 2 этаж, каб. 14
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            © 2026 Спортивная школа «Джентльмен» | Все права защищены.<br>
+            Стенгазета подготовлена при поддержке тренерского состава.<br>
+            [ О школе ] [ Архив ] [ Написать в редакцию ] [ Гостевая ]<br>
+            <div class="counter-inline">Посетителей: <span class="blink">█████</span> 004812</div><br>
+            <span class="ie-badge">Best viewed in 1024x768 / IE 5.5+</span>
+        </div>
+    </div>
+    
+    <!-- === ПЛЕЕР === -->
+    <div class="sambo-player">
+        <div class="player-cover">
+            <img src="player-bg.jpg" alt="Sambo Player">
+            <div class="player-overlay">
+                <div class="sambo-star-btn" id="playBtn" onclick="togglePlay()">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 5 L61 35 L95 35 L68 57 L79 91 L50 70 L21 91 L32 57 L5 35 L39 35 Z" fill="#0039A6" stroke="#CC0000" stroke-width="3"/>
+                        <path d="M50 5 L50 70 L79 91 L68 57 L95 35 L61 35 Z" fill="#CC0000" stroke="none"/>
+                        <path d="M50 5 L61 35 L95 35 L68 57 L79 91 L50 70 L21 91 L32 57 L5 35 L39 35 Z" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                    </svg>
+                    <div class="play-icon" id="playIcon">▶</div>
+                </div>
+            </div>
+        </div>
+        <div class="player-info">
+            <div class="player-title">🎵 SAMBO RADIO</div>
+            <div class="player-marquee">
+                <span>Сейчас играет: Гимн спортивной школы «Джентльмен» | Турнир по самбо 2006</span>
+            </div>
+            <div class="player-time">
+                <span id="currentTime">0:00</span>
+                <span id="duration">3:45</span>
+            </div>
+        </div>
+        <div class="player-volume">
+            <span>🔊</span>
+            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70" onchange="setVolume(this.value)">
+        </div>
+    </div>
+    
+    <audio id="audioPlayer" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // === НАСТРОЙКИ ПЛЕЕРА ===
+        const audio = document.getElementById('audioPlayer');
+        const playIcon = document.getElementById('playIcon');
+        let isPlaying = false;
+        
+        function togglePlay() {
+            if (isPlaying) {
+                audio.pause(); playIcon.innerHTML = '▶';
+            } else {
+                audio.play().catch(e => alert('Кликните на страницу для воспроизведения'));
+                playIcon.innerHTML = '⏸';
+            }
+            isPlaying = !isPlaying;
+        }
+        
+        function setVolume(value) { audio.volume = value / 100; }
+        document.addEventListener('click', function() {
+            if (!isPlaying) { audio.play().catch(e => {}); playIcon.innerHTML = '⏸'; isPlaying = true; }
+        }, { once: true });
+        audio.addEventListener('timeupdate', function() {
+            const mins = Math.floor(audio.currentTime / 60);
+            const secs = Math.floor(audio.currentTime % 60);
+            document.getElementById('currentTime').textContent = mins + ':' + (secs < 10 ? '0' : '') + secs;
+        });
+        audio.addEventListener('loadedmetadata', function() {
+            const mins = Math.floor(audio.duration / 60);
+            const secs = Math.floor(audio.duration % 60);
+            document.getElementById('duration').textContent = mins + ':' + (secs < 10 ? '0' : '') + secs;
+        });
+        audio.volume = 0.7;
+
+        // === НАСТРОЙКИ ГАЛЕРЕИ (ВАЖНО!) ===
+        // Добавьте сюда все ваши фотографии.
+        // Каждое фото - это строчка { src: "имя_файла.jpg", caption: "Описание" }
+        const allPhotos = [
+            // СТРАНИЦА 1 (1-12)
+            { src: "photo_01.jpg", caption: "Эстафета у младшей группы" },
+            { src: "photo_02.jpg", caption: "Награждение" },
+            { src: "photo_03.jpg", caption: "Тренер дает советы" },
+            { src: "photo_04.jpg", caption: "товарищ судья" },
+            { src: "photo_05.jpg", caption: "Тренер показывает элемент" },
+            { src: "photo_06.jpg", caption: "Эмоции победы" },
+            { src: "photo_07.jpg", caption: "Награждение" },
+            { src: "photo_08.jpg", caption: "Товарищ судья разбирает момент" },
+            { src: "photo_09.jpg", caption: "Боковой судья показывает элемент, который был проведен" },
+            { src: "photo_10.jpg", caption: "Командное фото" },
+            { src: "photo_11.jpg", caption: "Медали" },
+            { src: "photo_12.jpg", caption: "разминка" },
+            
+            // СТРАНИЦА 2 (13-24)
+            { src: "photo_13.jpg", caption: "Начало командных схваток" },
+            { src: "photo_14.jpg", caption: "первое правило бойцовского клуба" },
+            { src: "photo_15.jpg", caption: "Тренер рад успехам!" },
+            { src: "photo_16.jpg", caption: "Прием" },
+            { src: "photo_17.jpg", caption: "Готовность к схватке" },
+            { src: "photo_18.jpg", caption: "Девочки тренируются" },
+            { src: "photo_19.jpg", caption: "В предвкушение победы" },
+            { src: "photo_20.jpg", caption: "В ожидание схватки" },
+            { src: "photo_21.jpg", caption: "Поднятие рук" },
+            { src: "photo_22.jpg", caption: "судья" },
+            { src: "photo_23.jpg", caption: "Дипломы" },
+            { src: "photo_24.jpg", caption: "Конец турнира" }
+        ];
+
+        const photosPerPage = 12; // ПО 12 ФОТО НА СТРАНИЦУ
+        let currentPage = 1;
+        const grid = document.getElementById('gallery-grid');
+        const pagination = document.getElementById('pagination-buttons');
+        const totalPages = Math.ceil(allPhotos.length / photosPerPage);
+
+        function renderGallery(page) {
+            grid.innerHTML = ''; // Очистка
+            pagination.innerHTML = ''; // Очистка кнопок
+            
+            const start = (page - 1) * photosPerPage;
+            const end = start + photosPerPage;
+            const currentPhotos = allPhotos.slice(start, end);
+            
+            // Генерация фото
+            currentPhotos.forEach(photo => {
+                const div = document.createElement('div');
+                div.className = 'grid-item';
+                div.innerHTML = `
+                    <img src="${photo.src}" alt="${photo.caption}">
+                    <div class="caption">${photo.caption}</div>
+                `;
+                grid.appendChild(div);
+            });
+            
+            // Генерация кнопок
+            const prevBtn = document.createElement('button');
+            prevBtn.innerText = '<< НАЗАД';
+            prevBtn.className = 'page-btn';
+            prevBtn.disabled = (page === 1);
+            prevBtn.onclick = () => { currentPage--; renderGallery(currentPage); window.scrollTo(0, grid.offsetTop); };
+            pagination.appendChild(prevBtn);
+            
+            const pageSpan = document.createElement('span');
+            pageSpan.style.margin = '0 10px';
+            pageSpan.innerHTML = `<b>Страница ${page} из ${totalPages}</b>`;
+            pagination.appendChild(pageSpan);
+            
+            const nextBtn = document.createElement('button');
+            nextBtn.innerText = 'ВПЕРЕД >>';
+            nextBtn.className = 'page-btn';
+            nextBtn.disabled = (page === totalPages);
+            nextBtn.onclick = () => { currentPage++; renderGallery(currentPage); window.scrollTo(0, grid.offsetTop); };
+            pagination.appendChild(nextBtn);
+        }
+        
+        // Запуск
+        renderGallery(1);
+    </script>
+</body>
+</html>
